@@ -1,15 +1,32 @@
+<div align="center">
+  <img src="https://raw.githubusercontent.com/ardavanshamroshan/pydump/main/.github/readme/banner.png" alt="pydump terminal debugger" width="100%">
+</div>
+
 # pydump
 
-<p align="center">
-  <img src="docs/assets/images/logo-mark.png" width="96" alt="pydump" />
-</p>
+Inspect Python values in your terminal. Use `dump()` when the script should continue and `dd()` when you want it to stop at the first unexpected value.
 
-**Documentation:** [English](https://ardavanshamroshan.github.io/pydump/) · [فارسی](https://ardavanshamroshan.github.io/pydump/fa/)  
-**PyPI:** [pydump-dd](https://pypi.org/project/pydump-dd/) · **GitHub:** [ardavanshamroshan/pydump](https://github.com/ardavanshamroshan/pydump)
+[English documentation](https://ardavanshamroshan.github.io/pydump/) · [فارسی](https://ardavanshamroshan.github.io/pydump/fa/) · [PyPI](https://pypi.org/project/pydump-dd/) · [GitHub releases](https://github.com/ardavanshamroshan/pydump/releases)
 
-Structured **dump and die** for Python scripts and CLIs. Stdlib only. No browser, no web framework required.
+## Try it in a terminal
 
-Inspect dicts, lists, objects, and scalars in the terminal with readable trees, ANSI colors (when stderr is a TTY), and `// file:line` call-site tips.
+Use a Python 3.10+ virtual environment. Install `pydump-dd` and import `pydump`.
+
+```bash
+python -m pip install pydump-dd
+```
+
+Save the following as `debug.py` and run `python debug.py`.
+
+```python
+from pydump import dump
+
+order = {"id": 17, "items": [{"sku": "A", "qty": 2}]}
+dump(order)
+print("Reached the next line")
+```
+
+The tree goes to standard error and the last line prints to standard output. Change the import to `from pydump import dd` and the call to `dd(order)` and run again. The program now stops with exit code 1 before the final print.
 
 ## Preview
 
@@ -47,7 +64,7 @@ Nested structures are **fully expanded** in the terminal — there is no collaps
 - tests and notebooks (careful with `dd()` — it exits)
 - CI logs (`NO_COLOR=1` for plain text)
 
-**pydd** builds on top of `pydump` for FastAPI, Flask, and Django (HTML dumps in the browser). Install `pydd` if you need both; install `pydump` alone if you only work in the terminal.
+**pydd** builds on top of `pydump` for FastAPI, Flask, and Django (HTML dumps in the browser). Install [pydd-web](https://pypi.org/project/pydd-web/) for web apps or `pydump-dd` for terminal use.
 
 ## Installation
 
@@ -118,10 +135,6 @@ pip install -e .
 uv pip install -e ".[dev]"
 uv run pytest -q
 ```
-
-### Example project
-
-See `../pyexample` for a minimal working setup (pip and uv).
 
 ## Usage
 
