@@ -78,6 +78,13 @@
   <link rel="icon" type="image/svg+xml" sizes="any" href="/pydump/library/marks/pydump.svg">
   <link rel="apple-touch-icon" href="/pydump/library/marks/pydump-180.png">
 
+    <script type="module">
+      import { syncHeading, setupPackageSearch } from '/pydump/library/controls.js?v=search'
+      setupPackageSearch()
+      syncHeading()
+      window.addEventListener('hashchange', syncHeading)
+    </script>
+
 
   </head>
   
