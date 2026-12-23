@@ -1,6 +1,10 @@
-# pydump
+# pydump { .py-name }
 
 Structured **dump and die** for Python scripts and CLIs. Stdlib only. No browser, no web framework required.
+
+```bash
+python -m pip install pydump-dd
+```
 
 <nav class="library-path" aria-label="Quick start">
   <a href="installation/"><small>01</small>Installation</a>

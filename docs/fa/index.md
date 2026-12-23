@@ -1,6 +1,10 @@
-# pydump
+# pydump { .py-name }
 
 **دامپ و توقف** ساختاریافته برای اسکریپت و CLI پایتون. فقط stdlib. بدون مرورگر و فریم‌ورک وب.
+
+```bash
+python -m pip install pydump-dd
+```
 
 <nav class="library-path" aria-label="شروع سریع">
   <a href="installation/"><small>01</small>نصب</a>
