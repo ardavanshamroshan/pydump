@@ -13,7 +13,7 @@ python -m pip install pydump-dd
 </nav>
 
 <figure class="shot" markdown>
-![pydump terminal dump](../assets/images/pydump-dd-hero.jpg)
+![pydump terminal dump](../assets/images/pydump-dd-hero.jpg){ .doc-preview loading="lazy" decoding="async" width="1400" height="933" srcset="/pydump/assets/images/responsive/pydump-dd-hero-480.webp 480w, /pydump/assets/images/responsive/pydump-dd-hero-768.webp 768w, /pydump/assets/images/responsive/pydump-dd-hero-1400.webp 1400w" sizes="(max-width: 760px) 100vw, 700px" }
 <figcaption>Rich terminal trees — ANSI colors when stderr is a TTY</figcaption>
 </figure>
 
@@ -23,13 +23,13 @@ Built for plain Python. Need HTML in the browser? Use [pydd](https://ardavansham
 
 <div class="grid cards fw-cards" markdown>
 
--   [![Python](../assets/logos/python.svg){ .fw-logo }](getting-started.md)
+-   [![Python](../assets/logos/python.svg){ .fw-logo loading="lazy" decoding="async" }](getting-started.md)
 
     **[Python / CLI](getting-started.md)**
 
     Stdlib only — scripts, tests, CI
 
--   [![pydd](../assets/images/pydd-logo-mark.png){ .fw-logo }](https://ardavanshamroshan.github.io/pydd/)
+-   [![pydd](../assets/images/responsive/pydd-logo.webp){ .fw-logo loading="lazy" decoding="async" }](https://ardavanshamroshan.github.io/pydd/)
 
     **[Need web? → pydd](https://ardavanshamroshan.github.io/pydd/)**
 
@@ -86,17 +86,17 @@ dd(user)     # stderr, then exit 1
 ## Live preview
 
 <figure class="shot" markdown>
-![Terminal dump hero](../assets/images/pydump-dd-hero.jpg)
+![Terminal dump hero](../assets/images/pydump-dd-hero.jpg){ .doc-preview loading="lazy" decoding="async" width="1400" height="933" srcset="/pydump/assets/images/responsive/pydump-dd-hero-480.webp 480w, /pydump/assets/images/responsive/pydump-dd-hero-768.webp 768w, /pydump/assets/images/responsive/pydump-dd-hero-1400.webp 1400w" sizes="(max-width: 760px) 100vw, 700px" }
 <figcaption>Fully expanded trees — no collapse UI in the terminal</figcaption>
 </figure>
 
 <figure class="shot" markdown>
-![Dict dump panel](../assets/images/pydump-dd-panel.jpg)
+![Dict dump panel](../assets/images/pydump-dd-panel.jpg){ .doc-preview loading="lazy" decoding="async" width="1400" height="933" srcset="/pydump/assets/images/responsive/pydump-dd-panel-480.webp 480w, /pydump/assets/images/responsive/pydump-dd-panel-768.webp 768w, /pydump/assets/images/responsive/pydump-dd-panel-1400.webp 1400w" sizes="(max-width: 760px) 100vw, 700px" }
 <figcaption>Typed header, nested lists, `// file:line` tip</figcaption>
 </figure>
 
 <figure class="shot" markdown>
-![Close-up dict dump](../assets/images/pydump-dd-dict-result.jpg)
+![Close-up dict dump](../assets/images/pydump-dd-dict-result.jpg){ .doc-preview loading="lazy" decoding="async" width="1400" height="933" srcset="/pydump/assets/images/responsive/pydump-dd-dict-result-480.webp 480w, /pydump/assets/images/responsive/pydump-dd-dict-result-768.webp 768w, /pydump/assets/images/responsive/pydump-dd-dict-result-1400.webp 1400w" sizes="(max-width: 760px) 100vw, 700px" }
 <figcaption>dict / list trees with syntax colors</figcaption>
 </figure>
 
