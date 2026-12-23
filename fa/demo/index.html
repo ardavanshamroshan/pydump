@@ -2,70 +2,98 @@
 <!doctype html>
 <html lang="fa" class="no-js">
   <head>
-    
-      <meta charset="utf-8">
-      <meta name="viewport" content="width=device-width,initial-scale=1">
-      
-        <meta name="description" content="Dump-and-die debugging for Python — rich terminal output with zero dependencies.">
-      
-      
-      
-        <link rel="canonical" href="https://ardavanshamroshan.github.io/pydump/fa/demo/">
-      
-      
-        <link rel="prev" href="../api/">
-      
-      
-        <link rel="next" href="../upgrade/">
-      
-      
-        
-          <link rel="alternate" href="../../demo/" hreflang="en">
-        
-          <link rel="alternate" href="./" hreflang="fa">
-        
-      
-      
-      <link rel="icon" href="../../assets/images/logo-mark.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
-    
-    
-      
+
+
+
+
+          <meta charset="utf-8">
+
+          <meta name="viewport" content="width=device-width,initial-scale=1">
+
+
+
+            <meta name="description" content="Dump-and-die debugging for Python — rich terminal output with zero dependencies.">
+
+
+
+
+
+
+
+            <link rel="canonical" href="https://ardavanshamroshan.github.io/pydump/fa/demo/">
+
+
+
+
+
+            <link rel="prev" href="../api/">
+
+
+
+
+
+            <link rel="next" href="../upgrade/">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          <link rel="icon" href="../../assets/images/logo-mark.png">
+
+          <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+
+
+
+
+
+
         <title>دموی زنده - pydump</title>
-      
-    
-    
+
+
+
       <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
-      
-        
+
+
         <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
-      
-      
 
 
-    
-    
-      
-    
-    
-      
-        
-        
+
+
+
+
+
+
+
+
+
+
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Figtree:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
         <style>:root{--md-text-font:"Figtree";--md-code-font:"JetBrains Mono"}</style>
-      
-    
-    
-      <link rel="stylesheet" href="../../stylesheets/nova.css">
-    
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
-    
-      
 
-    
-    
-  </head>
+
+
+      <link rel="stylesheet" href="../../stylesheets/nova.css">
+
+      <link rel="stylesheet" href="../../stylesheets/library.css">
+
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+
+
+
+
+
+</head>
   
   
     
@@ -168,14 +196,14 @@
     
       <a
         href="../../demo/"
-        hreflang="en"
+        rel="alternate" hreflang="en"
         class="mint-lang__btn"
         title="English"
       >EN</a>
     
       <a
         href="./"
-        hreflang="fa"
+        rel="alternate" hreflang="fa"
         class="mint-lang__btn mint-lang__btn--active"
         title="فارسی"
       >FA</a>
@@ -974,6 +1002,8 @@
               
               <article class="md-content__inner md-typeset">
                 
+  <a class="library-back" href="https://ardavanshamroshan.github.io/#packages">→ بسته‌ها</a>
+
                   
 
 
@@ -988,10 +1018,10 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pydump</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">payload</span> <span class="o">=</span> <span class="p">{</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="s2">&quot;author&quot;</span><span class="p">:</span> <span class="s2">&quot;Jane Doe&quot;</span><span class="p">,</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="s2">&quot;title&quot;</span><span class="p">:</span> <span class="s2">&quot;Hello world&quot;</span><span class="p">,</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="s2">&quot;tags&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;python&quot;</span><span class="p">,</span> <span class="s2">&quot;debug&quot;</span><span class="p">,</span> <span class="s2">&quot;pydump&quot;</span><span class="p">],</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="s2">"id"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="s2">"author"</span><span class="p">:</span> <span class="s2">"Jane Doe"</span><span class="p">,</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="s2">"title"</span><span class="p">:</span> <span class="s2">"Hello world"</span><span class="p">,</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="s2">"tags"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"python"</span><span class="p">,</span> <span class="s2">"debug"</span><span class="p">,</span> <span class="s2">"pydump"</span><span class="p">],</span>
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="p">}</span>
 <a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
 <a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">dump</span><span class="p">(</span><span class="n">payload</span><span class="p">)</span>
@@ -1001,7 +1031,7 @@
 </code></pre></div>
 <h2 id="dump-and-die">dump and die<a class="headerlink" href="#dump-and-die" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pydump</span><span class="w"> </span><span class="kn">import</span> <span class="n">dd</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">dd</span><span class="p">({</span><span class="s2">&quot;status&quot;</span><span class="p">:</span> <span class="s2">&quot;fatal&quot;</span><span class="p">})</span>  <span class="c1"># چاپ، سپس exit 1</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">dd</span><span class="p">({</span><span class="s2">"status"</span><span class="p">:</span> <span class="s2">"fatal"</span><span class="p">})</span>  <span class="c1"># چاپ، سپس exit 1</span>
 </code></pre></div>
 <h2 id="_2">چند مقدار<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">dd</span><span class="p">(</span><span class="n">user</span><span class="p">,</span> <span class="n">post</span><span class="p">,</span> <span class="n">request_id</span><span class="o">=</span><span class="mi">99</span><span class="p">)</span>
@@ -1015,7 +1045,7 @@
 </code></pre></div>
 <h2 id="formatter">formatter سفارشی<a class="headerlink" href="#formatter" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pydump</span><span class="w"> </span><span class="kn">import</span> <span class="n">inspect_value</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">node</span> <span class="o">=</span> <span class="n">inspect_value</span><span class="p">({</span><span class="s2">&quot;a&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]})</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">node</span> <span class="o">=</span> <span class="n">inspect_value</span><span class="p">({</span><span class="s2">"a"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]})</span>
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="c1"># پیمایش node.children</span>
 </code></pre></div>
 <p><a href="https://ardavanshamroshan.github.io/pydd/">pydd</a> HTML را همین‌طور می‌سازد.</p>
@@ -1053,6 +1083,7 @@
 
 
                 
+
               </article>
             </div>
           

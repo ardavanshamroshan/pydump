@@ -2,70 +2,98 @@
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
-    
-      <meta charset="utf-8">
-      <meta name="viewport" content="width=device-width,initial-scale=1">
-      
-        <meta name="description" content="Dump-and-die debugging for Python — rich terminal output with zero dependencies.">
-      
-      
-      
-        <link rel="canonical" href="https://ardavanshamroshan.github.io/pydump/api/">
-      
-      
-        <link rel="prev" href="../features/">
-      
-      
-        <link rel="next" href="../demo/">
-      
-      
-        
-          <link rel="alternate" href="./" hreflang="en">
-        
-          <link rel="alternate" href="../fa/api/" hreflang="fa">
-        
-      
-      
-      <link rel="icon" href="../assets/images/logo-mark.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
-    
-    
-      
+
+
+
+
+          <meta charset="utf-8">
+
+          <meta name="viewport" content="width=device-width,initial-scale=1">
+
+
+
+            <meta name="description" content="Dump-and-die debugging for Python — rich terminal output with zero dependencies.">
+
+
+
+
+
+
+
+            <link rel="canonical" href="https://ardavanshamroshan.github.io/pydump/api/">
+
+
+
+
+
+            <link rel="prev" href="../features/">
+
+
+
+
+
+            <link rel="next" href="../demo/">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          <link rel="icon" href="../assets/images/logo-mark.png">
+
+          <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+
+
+
+
+
+
         <title>API Reference - pydump</title>
-      
-    
-    
+
+
+
       <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
-      
-        
+
+
         <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
-      
-      
 
 
-    
-    
-      
-    
-    
-      
-        
-        
+
+
+
+
+
+
+
+
+
+
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Figtree:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
         <style>:root{--md-text-font:"Figtree";--md-code-font:"JetBrains Mono"}</style>
-      
-    
-    
-      <link rel="stylesheet" href="../stylesheets/nova.css">
-    
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
-    
-      
 
-    
-    
-  </head>
+
+
+      <link rel="stylesheet" href="../stylesheets/nova.css">
+
+      <link rel="stylesheet" href="../stylesheets/library.css">
+
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+
+
+
+
+
+</head>
   
   
     
@@ -168,14 +196,14 @@
     
       <a
         href="./"
-        hreflang="en"
+        rel="alternate" hreflang="en"
         class="mint-lang__btn mint-lang__btn--active"
         title="English"
       >EN</a>
     
       <a
         href="../fa/api/"
-        hreflang="fa"
+        rel="alternate" hreflang="fa"
         class="mint-lang__btn"
         title="فارسی"
       >FA</a>
@@ -1052,6 +1080,8 @@
               
               <article class="md-content__inner md-typeset">
                 
+  <a class="library-back" href="https://ardavanshamroshan.github.io/#packages">← All packages</a>
+
                   
 
 
@@ -1139,9 +1169,9 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nd">@dataclass</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">class</span><span class="w"> </span><span class="nc">DumpNode</span><span class="p">:</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span>       <span class="c1"># scalar | container | object | recursion | truncated</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">label</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">text</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">scalar_kind</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">label</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">''</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">text</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">''</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">scalar_kind</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">''</span>
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">children</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">DumpNode</span><span class="p">]]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
 </code></pre></div>
 <h2 id="multiple-values">Multiple values<a class="headerlink" href="#multiple-values" title="Permanent link">&para;</a></h2>
@@ -1152,7 +1182,7 @@
 <h2 id="render-without-side-effects">Render without side effects<a class="headerlink" href="#render-without-side-effects" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pydump</span><span class="w"> </span><span class="kn">import</span> <span class="n">render_text</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">text</span> <span class="o">=</span> <span class="n">render_text</span><span class="p">({</span><span class="s2">&quot;ok&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span> <span class="n">color</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">text</span> <span class="o">=</span> <span class="n">render_text</span><span class="p">({</span><span class="s2">"ok"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span> <span class="n">color</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
 </code></pre></div>
 <h2 id="configure-project-root">Configure project root<a class="headerlink" href="#configure-project-root" title="Permanent link">&para;</a></h2>
@@ -1166,7 +1196,7 @@
 <p>After <code>import pydump</code>, builtins work at runtime but static tools need config.</p>
 <h3 id="ruff">Ruff<a class="headerlink" href="#ruff" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">[tool.ruff]</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">builtins</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;dd&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;dump&quot;</span><span class="p">]</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">builtins</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"dd"</span><span class="p">,</span><span class="w"> </span><span class="s2">"dump"</span><span class="p">]</span>
 </code></pre></div>
 <h3 id="type-checkers">Type checkers<a class="headerlink" href="#type-checkers" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pydump</span><span class="w"> </span><span class="kn">import</span> <span class="n">dd</span><span class="p">,</span> <span class="n">dump</span>
@@ -1184,7 +1214,7 @@
 <ul>
 <li><a href="https://pypi.org/project/pydump-dd/">PyPI — pydump-dd</a></li>
 <li><a href="https://github.com/ardavanshamroshan/pydump">GitHub — pydump</a></li>
-<li><a href="https://ardavanshamroshan.github.io/pydd/en/api/">pydd API</a></li>
+<li><a href="https://ardavanshamroshan.github.io/pydd/api/">pydd API</a></li>
 </ul>
 
 
@@ -1199,6 +1229,7 @@
 
 
                 
+
               </article>
             </div>
           
