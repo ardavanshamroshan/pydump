@@ -5,7 +5,7 @@ All notable changes to **pydump-dd** are documented here.
 ## [0.2.4] - 2026-08-12
 
 ### Added
-- Bilingual documentation site (English + فارسی) on GitHub Pages
+- Bilingual documentation site (English + <bdi lang="fa" dir="rtl">فارسی</bdi>) on GitHub Pages
 
 ### Changed
 - Project URLs: Homepage / Documentation → https://ardavanshamroshan.github.io/pydump/
