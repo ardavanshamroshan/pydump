@@ -115,7 +115,7 @@ This is how [pydd](https://ardavanshamroshan.github.io/pydd/) builds HTML output
 
 ## Web demo
 
-For FastAPI / Flask / Django HTML dumps, see [pydd demo](https://ardavanshamroshan.github.io/pydd/en/demo/).
+For FastAPI / Flask / Django HTML dumps, see [pydd demo](https://ardavanshamroshan.github.io/pydd/demo/).
 
 ## Links
 

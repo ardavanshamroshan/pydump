@@ -102,4 +102,4 @@ dependencies = ["pydump-dd>=0.2.4,<0.3"]
 - [Changelog](changelog.md)
 - [PyPI — pydump-dd](https://pypi.org/project/pydump-dd/)
 - [GitHub releases](https://github.com/ardavanshamroshan/pydump/releases)
-- [pydd upgrade guide](https://ardavanshamroshan.github.io/pydd/en/upgrade/)
+- [pydd upgrade guide](https://ardavanshamroshan.github.io/pydd/upgrade/)

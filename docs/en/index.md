@@ -2,6 +2,12 @@
 
 Structured **dump and die** for Python scripts and CLIs. Stdlib only. No browser, no web framework required.
 
+<nav class="library-path" aria-label="Quick start">
+  <a href="installation/"><small>01</small>Installation</a>
+  <a href="getting-started/"><small>02</small>First example</a>
+  <a href="api/"><small>03</small>API reference</a>
+</nav>
+
 <figure class="shot" markdown>
 ![pydump terminal dump](../assets/images/pydump-dd-hero.jpg)
 <figcaption>Rich terminal trees — ANSI colors when stderr is a TTY</figcaption>

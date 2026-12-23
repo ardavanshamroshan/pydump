@@ -2,6 +2,12 @@
 
 **دامپ و توقف** ساختاریافته برای اسکریپت و CLI پایتون. فقط stdlib. بدون مرورگر و فریم‌ورک وب.
 
+<nav class="library-path" aria-label="شروع سریع">
+  <a href="installation/"><small>01</small>نصب</a>
+  <a href="getting-started/"><small>02</small>اولین مثال</a>
+  <a href="api/"><small>03</small>مرجع API</a>
+</nav>
+
 <figure class="shot" markdown>
 ![دامپ ترمینال pydump](../assets/images/pydump-dd-hero.jpg)
 <figcaption>درخت ترمینال رنگی — ANSI وقتی stderr یک TTY باشد</figcaption>

@@ -79,6 +79,7 @@ plugins:
 
 extra_css:
   - stylesheets/nova.css
+  - stylesheets/library.css
 
 markdown_extensions:
   - admonition
@@ -107,10 +108,10 @@ extra:
       link: https://pypi.org/project/pydump-dd/
   alternate:
     - name: English
-      link: /
+      link: /pydump/
       lang: en
     - name: فارسی
-      link: /fa/
+      link: /pydump/fa/
       lang: fa
 
 nav:

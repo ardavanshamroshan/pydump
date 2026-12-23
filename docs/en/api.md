@@ -100,4 +100,4 @@ print(pydump.__version__)  # e.g. 0.2.4
 
 - [PyPI — pydump-dd](https://pypi.org/project/pydump-dd/)
 - [GitHub — pydump](https://github.com/ardavanshamroshan/pydump)
-- [pydd API](https://ardavanshamroshan.github.io/pydd/en/api/)
+- [pydd API](https://ardavanshamroshan.github.io/pydd/api/)
