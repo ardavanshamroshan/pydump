@@ -1,6 +1,6 @@
 
 <!doctype html>
-<html lang="fa" class="no-js">
+<html lang="fa" dir="rtl" class="no-js">
   <head>
 
 
@@ -77,11 +77,7 @@
 
 
 
-      <link rel="stylesheet" href="../../library/site.min.css">
-
-      <link rel="stylesheet" href="../../stylesheets/library.css">
-
-      <link rel="stylesheet" href="../../library/compact.css">
+      <link rel="stylesheet" href="../../library/site.min.css?v=fa2">
 
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
 
@@ -89,12 +85,11 @@
 
 
 
-  <link rel="preload" href="/library/Estedad-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" type="image/svg+xml" sizes="any" href="../../library/marks/pydump.svg">
   <link rel="apple-touch-icon" href="../../library/marks/pydump-180.png">
 
     <script type="module">
-      import { syncHeading, setupPackageSearch } from './../../library/controls.js?v=fast1'
+      import { syncHeading, setupPackageSearch } from './../../library/controls.js?v=fa2'
       setupPackageSearch()
       syncHeading()
       window.addEventListener('hashchange', syncHeading)
@@ -198,6 +193,7 @@
     
       <a
         href="../../installation/"
+        lang="en" dir="ltr"
         rel="alternate" hreflang="en"
         class="mint-lang__btn"
         title="English"
@@ -205,6 +201,7 @@
     
       <a
         href="./"
+        lang="fa" dir="ltr"
         rel="alternate" hreflang="fa"
         class="mint-lang__btn mint-lang__btn--active"
         title="فارسی"
@@ -909,14 +906,14 @@
 <table>
 <thead>
 <tr>
-<th>توزیع PyPI</th>
-<th>Import</th>
+<th>توزیع <bdi dir="ltr">PyPI</bdi></th>
+<th dir="ltr" lang="en"><bdi dir="ltr">Import</bdi></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong><code>pydump-dd</code></strong></td>
-<td><code>import pydump</code></td>
+<td dir="ltr" lang="en"><strong><code>pydump-dd</code></strong></td>
+<td dir="ltr" lang="en"><code>import pydump</code></td>
 </tr>
 </tbody>
 </table>
@@ -924,14 +921,14 @@
 <h2 id="_3">نصب پایه<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>pydump-dd
 </code></pre></div>
-<h2 id="pip-venv">pip + venv<a class="headerlink" href="#pip-venv" title="Permanent link">&para;</a></h2>
+<h2 id="pip-venv"><bdi dir="ltr">pip + venv</bdi><a class="headerlink" href="#pip-venv" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">cd</span><span class="w"> </span>myapp
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="nb">source</span><span class="w"> </span>.venv/bin/activate
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>pip<span class="w"> </span>install<span class="w"> </span>pydump-dd
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>python<span class="w"> </span>main.py
 </code></pre></div>
-<h2 id="uv">uv<a class="headerlink" href="#uv" title="Permanent link">&para;</a></h2>
+<h2 id="uv"><bdi dir="ltr">uv</bdi><a class="headerlink" href="#uv" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>uv<span class="w"> </span>add<span class="w"> </span>pydump-dd
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">[project]</span>
@@ -945,7 +942,7 @@
 <h2 id="_5">نیازمندی<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>پایتون</strong> &gt;= 3.10</li>
-<li><strong>وابستگی runtime:</strong> هیچ (فقط stdlib)</li>
+<li><strong>وابستگی <bdi dir="ltr">runtime</bdi>:</strong> هیچ (فقط <bdi dir="ltr">stdlib</bdi>)</li>
 </ul>
 <h2 id="_6">تأیید<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import pydump; print(pydump.__version__)"</span>
@@ -953,11 +950,11 @@
 <h2 id="_7">اپ وب؟<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>pip<span class="w"> </span>install<span class="w"> </span>pydd-web
 </code></pre></div>
-<p><a href="https://ardavanshamroshan.github.io/pydd/">مستندات pydd</a>.</p>
+<p><a href="https://ardavanshamroshan.github.io/pydd/">مستندات <bdi dir="ltr">pydd</bdi></a>.</p>
 <h2 id="_8">لینک‌ها<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>PyPI:</strong> <a href="https://pypi.org/project/pydump-dd/">pypi.org/project/pydump-dd</a></li>
-<li><strong>GitHub:</strong> <a href="https://github.com/ardavanshamroshan/pydump">github.com/ardavanshamroshan/pydump</a></li>
+<li><strong><bdi dir="ltr">PyPI</bdi>:</strong> <a href="https://pypi.org/project/pydump-dd/"><bdi dir="ltr">pypi.org/project/pydump-dd</bdi></a></li>
+<li><strong><bdi dir="ltr">GitHub</bdi>:</strong> <a href="https://github.com/ardavanshamroshan/pydump"><bdi dir="ltr">github.com/ardavanshamroshan/pydump</bdi></a></li>
 </ul>
 
 

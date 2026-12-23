@@ -1,6 +1,6 @@
 
 <!doctype html>
-<html lang="fa" class="no-js">
+<html lang="fa" dir="rtl" class="no-js">
   <head>
 
 
@@ -77,11 +77,7 @@
 
 
 
-      <link rel="stylesheet" href="../../library/site.min.css">
-
-      <link rel="stylesheet" href="../../stylesheets/library.css">
-
-      <link rel="stylesheet" href="../../library/compact.css">
+      <link rel="stylesheet" href="../../library/site.min.css?v=fa2">
 
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
 
@@ -89,12 +85,11 @@
 
 
 
-  <link rel="preload" href="/library/Estedad-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" type="image/svg+xml" sizes="any" href="../../library/marks/pydump.svg">
   <link rel="apple-touch-icon" href="../../library/marks/pydump-180.png">
 
     <script type="module">
-      import { syncHeading, setupPackageSearch } from './../../library/controls.js?v=fast1'
+      import { syncHeading, setupPackageSearch } from './../../library/controls.js?v=fa2'
       setupPackageSearch()
       syncHeading()
       window.addEventListener('hashchange', syncHeading)
@@ -198,6 +193,7 @@
     
       <a
         href="../../demo/"
+        lang="en" dir="ltr"
         rel="alternate" hreflang="en"
         class="mint-lang__btn"
         title="English"
@@ -205,6 +201,7 @@
     
       <a
         href="./"
+        lang="fa" dir="ltr"
         rel="alternate" hreflang="fa"
         class="mint-lang__btn mint-lang__btn--active"
         title="فارسی"
@@ -884,8 +881,8 @@
 
 <h1 id="_1">دمو<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
 <p>مثال‌های قابل اجرا برای دامپ ترمینال.</p>
-<h2 id="dict">دامپ dict ساده<a class="headerlink" href="#dict" title="Permanent link">&para;</a></h2>
-<p><code>debug.py</code>:</p>
+<h2 id="dict">دامپ <bdi dir="ltr">dict</bdi> ساده<a class="headerlink" href="#dict" title="Permanent link">&para;</a></h2>
+<p dir="ltr" lang="en"><code>debug.py</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pydump</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">payload</span> <span class="o">=</span> <span class="p">{</span>
@@ -900,28 +897,28 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>pip<span class="w"> </span>install<span class="w"> </span>pydump-dd
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>python<span class="w"> </span>debug.py
 </code></pre></div>
-<h2 id="dump-and-die">dump and die<a class="headerlink" href="#dump-and-die" title="Permanent link">&para;</a></h2>
+<h2 id="dump-and-die"><bdi dir="ltr">dump and die</bdi><a class="headerlink" href="#dump-and-die" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pydump</span><span class="w"> </span><span class="kn">import</span> <span class="n">dd</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">dd</span><span class="p">({</span><span class="s2">"status"</span><span class="p">:</span> <span class="s2">"fatal"</span><span class="p">})</span>  <span class="c1"># چاپ، سپس exit 1</span>
 </code></pre></div>
 <h2 id="_2">چند مقدار<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">dd</span><span class="p">(</span><span class="n">user</span><span class="p">,</span> <span class="n">post</span><span class="p">,</span> <span class="n">request_id</span><span class="o">=</span><span class="mi">99</span><span class="p">)</span>
 </code></pre></div>
-<h2 id="class-function">class و function<a class="headerlink" href="#class-function" title="Permanent link">&para;</a></h2>
+<h2 id="class-function"><bdi dir="ltr">class</bdi> و <bdi dir="ltr">function</bdi><a class="headerlink" href="#class-function" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">dump</span><span class="p">(</span><span class="n">greet</span><span class="p">)</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">dump</span><span class="p">(</span><span class="n">User</span><span class="p">)</span>
 </code></pre></div>
-<h2 id="ci">متن ساده برای CI<a class="headerlink" href="#ci" title="Permanent link">&para;</a></h2>
+<h2 id="ci">متن ساده برای <bdi dir="ltr">CI</bdi><a class="headerlink" href="#ci" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nv">NO_COLOR</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>python<span class="w"> </span>debug.py
 </code></pre></div>
-<h2 id="formatter">formatter سفارشی<a class="headerlink" href="#formatter" title="Permanent link">&para;</a></h2>
+<h2 id="formatter"><bdi dir="ltr">formatter</bdi> سفارشی<a class="headerlink" href="#formatter" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pydump</span><span class="w"> </span><span class="kn">import</span> <span class="n">inspect_value</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">node</span> <span class="o">=</span> <span class="n">inspect_value</span><span class="p">({</span><span class="s2">"a"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]})</span>
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="c1"># پیمایش node.children</span>
 </code></pre></div>
-<p><a href="https://ardavanshamroshan.github.io/pydd/">pydd</a> HTML را همین‌طور می‌سازد.</p>
+<p><a href="https://ardavanshamroshan.github.io/pydd/"><bdi dir="ltr">pydd</bdi></a> <bdi dir="ltr">HTML</bdi> را همین‌طور می‌سازد.</p>
 <h2 id="_3">دمو وب<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
-<p><a href="https://ardavanshamroshan.github.io/pydd/fa/demo/">دمو pydd</a> برای FastAPI / Flask / Django.</p>
+<p><a href="https://ardavanshamroshan.github.io/pydd/fa/demo/">دمو <bdi dir="ltr">pydd</bdi></a> برای <bdi dir="ltr">FastAPI / Flask / Django</bdi>.</p>
 <h2 id="_4">لینک‌ها<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -932,12 +929,12 @@
 </thead>
 <tbody>
 <tr>
-<td>PyPI</td>
-<td><a href="https://pypi.org/project/pydump-dd/">pypi.org/project/pydump-dd</a></td>
+<td dir="ltr" lang="en"><bdi dir="ltr">PyPI</bdi></td>
+<td dir="ltr" lang="en"><a href="https://pypi.org/project/pydump-dd/"><bdi dir="ltr">pypi.org/project/pydump-dd</bdi></a></td>
 </tr>
 <tr>
-<td>GitHub</td>
-<td><a href="https://github.com/ardavanshamroshan/pydump">github.com/ardavanshamroshan/pydump</a></td>
+<td dir="ltr" lang="en"><bdi dir="ltr">GitHub</bdi></td>
+<td dir="ltr" lang="en"><a href="https://github.com/ardavanshamroshan/pydump"><bdi dir="ltr">github.com/ardavanshamroshan/pydump</bdi></a></td>
 </tr>
 </tbody>
 </table>

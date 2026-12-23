@@ -1,6 +1,6 @@
 
 <!doctype html>
-<html lang="fa" class="no-js">
+<html lang="fa" dir="rtl" class="no-js">
   <head>
 
 
@@ -77,11 +77,7 @@
 
 
 
-      <link rel="stylesheet" href="../../library/site.min.css">
-
-      <link rel="stylesheet" href="../../stylesheets/library.css">
-
-      <link rel="stylesheet" href="../../library/compact.css">
+      <link rel="stylesheet" href="../../library/site.min.css?v=fa2">
 
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
 
@@ -89,12 +85,11 @@
 
 
 
-  <link rel="preload" href="/library/Estedad-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" type="image/svg+xml" sizes="any" href="../../library/marks/pydump.svg">
   <link rel="apple-touch-icon" href="../../library/marks/pydump-180.png">
 
     <script type="module">
-      import { syncHeading, setupPackageSearch } from './../../library/controls.js?v=fast1'
+      import { syncHeading, setupPackageSearch } from './../../library/controls.js?v=fa2'
       setupPackageSearch()
       syncHeading()
       window.addEventListener('hashchange', syncHeading)
@@ -198,6 +193,7 @@
     
       <a
         href="../../api/"
+        lang="en" dir="ltr"
         rel="alternate" hreflang="en"
         class="mint-lang__btn"
         title="English"
@@ -205,6 +201,7 @@
     
       <a
         href="./"
+        lang="fa" dir="ltr"
         rel="alternate" hreflang="fa"
         class="mint-lang__btn mint-lang__btn--active"
         title="فارسی"
@@ -938,7 +935,7 @@
   
 
 
-<h1 id="api">مرجع API<a class="headerlink" href="#api" title="Permanent link">&para;</a></h1>
+<h1 id="api">مرجع <bdi dir="ltr">API</bdi><a class="headerlink" href="#api" title="Permanent link">&para;</a></h1>
 <h2 id="_1">توابع عمومی<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -949,29 +946,29 @@
 </thead>
 <tbody>
 <tr>
-<td><code>dump(*args, **kwargs)</code></td>
-<td>دامپ روی <strong>stderr</strong>، ادامه اجرا</td>
+<td dir="ltr" lang="en"><code>dump(*args, **kwargs)</code></td>
+<td>دامپ روی <strong><bdi dir="ltr">stderr</bdi></strong>، ادامه اجرا</td>
 </tr>
 <tr>
-<td><code>dd(*args, **kwargs)</code></td>
+<td dir="ltr" lang="en"><code>dd(*args, **kwargs)</code></td>
 <td>مثل <code>dump</code>، سپس <code>SystemExit(1)</code></td>
 </tr>
 <tr>
-<td><code>render_text(*args, color=None, **kwargs)</code></td>
-<td>رشته دامپ؛ بدون I/O و exit</td>
+<td dir="ltr" lang="en"><code>render_text(*args, color=None, **kwargs)</code></td>
+<td>رشته دامپ؛ بدون <bdi dir="ltr">I/O</bdi> و <bdi dir="ltr">exit</bdi></td>
 </tr>
 <tr>
-<td><code>configure(project_root=...)</code></td>
-<td>مسیر پایه tipهای <code>// file:line</code></td>
+<td dir="ltr" lang="en"><code>configure(project_root=...)</code></td>
+<td>مسیر پایه <bdi dir="ltr">tip</bdi>های <code>// file:line</code></td>
 </tr>
 <tr>
-<td><code>install_helpers()</code></td>
-<td>تزریق <code>dd</code>/<code>dump</code> به builtins</td>
+<td dir="ltr" lang="en"><code>install_helpers()</code></td>
+<td>تزریق <code>dd</code>/<code>dump</code> به <bdi dir="ltr">builtins</bdi></td>
 </tr>
 </tbody>
 </table>
-<h2 id="helper">helperهای سطح پایین<a class="headerlink" href="#helper" title="Permanent link">&para;</a></h2>
-<p>برای formatter سفارشی (pydd HTML):</p>
+<h2 id="helper"><bdi dir="ltr">helper</bdi>های سطح پایین<a class="headerlink" href="#helper" title="Permanent link">&para;</a></h2>
+<p>برای <bdi dir="ltr">formatter</bdi> سفارشی (<bdi dir="ltr">pydd HTML</bdi>):</p>
 <table>
 <thead>
 <tr>
@@ -981,46 +978,46 @@
 </thead>
 <tbody>
 <tr>
-<td><code>inspect_value(value)</code></td>
-<td>value → درخت <code>DumpNode</code></td>
+<td dir="ltr" lang="en"><code>inspect_value(value)</code></td>
+<td><bdi dir="ltr">value</bdi> → درخت <code>DumpNode</code></td>
 </tr>
 <tr>
-<td><code>DumpNode</code></td>
-<td>dataclass یک بخش دامپ</td>
+<td dir="ltr" lang="en"><code>DumpNode</code></td>
+<td><bdi dir="ltr">dataclass</bdi> یک بخش دامپ</td>
 </tr>
 <tr>
-<td><code>caller_frame()</code></td>
+<td dir="ltr" lang="en"><code>caller_frame()</code></td>
 <td>فریم محل فراخوانی</td>
 </tr>
 <tr>
-<td><code>caller_arg_names()</code></td>
-<td>نام متغیر از AST</td>
+<td dir="ltr" lang="en"><code>caller_arg_names()</code></td>
+<td>نام متغیر از <bdi dir="ltr">AST</bdi></td>
 </tr>
 <tr>
-<td><code>format_dump_tip(...)</code></td>
-<td>رشته tip</td>
+<td dir="ltr" lang="en"><code>format_dump_tip(...)</code></td>
+<td>رشته <bdi dir="ltr">tip</bdi></td>
 </tr>
 <tr>
-<td><code>describe_value(value)</code></td>
-<td>metadata kind/type</td>
+<td dir="ltr" lang="en"><code>describe_value(value)</code></td>
+<td dir="ltr" lang="en"><bdi dir="ltr">metadata kind/type</bdi></td>
 </tr>
 </tbody>
 </table>
 <h2 id="_2">چند مقدار<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">dd</span><span class="p">(</span><span class="n">post</span><span class="p">,</span> <span class="n">request_id</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">current_user</span><span class="p">)</span>
 </code></pre></div>
-<h2 id="side-effect">بدون side effect<a class="headerlink" href="#side-effect" title="Permanent link">&para;</a></h2>
+<h2 id="side-effect">بدون <bdi dir="ltr">side effect</bdi><a class="headerlink" href="#side-effect" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">text</span> <span class="o">=</span> <span class="n">render_text</span><span class="p">({</span><span class="s2">"ok"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span> <span class="n">color</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </code></pre></div>
-<h2 id="project-root">project root<a class="headerlink" href="#project-root" title="Permanent link">&para;</a></h2>
+<h2 id="project-root"><bdi dir="ltr">project root</bdi><a class="headerlink" href="#project-root" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">configure</span><span class="p">(</span><span class="n">project_root</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">parent</span><span class="p">)</span>
 </code></pre></div>
 <h2 id="_3">ویرایشگر<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
-<h3 id="ruff">Ruff<a class="headerlink" href="#ruff" title="Permanent link">&para;</a></h3>
+<h3 id="ruff"><bdi dir="ltr">Ruff</bdi><a class="headerlink" href="#ruff" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">[tool.ruff]</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">builtins</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"dd"</span><span class="p">,</span><span class="w"> </span><span class="s2">"dump"</span><span class="p">]</span>
 </code></pre></div>
-<h3 id="type-checker">Type checker<a class="headerlink" href="#type-checker" title="Permanent link">&para;</a></h3>
+<h3 id="type-checker"><bdi dir="ltr">Type checker</bdi><a class="headerlink" href="#type-checker" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pydump</span><span class="w"> </span><span class="kn">import</span> <span class="n">dd</span><span class="p">,</span> <span class="n">dump</span>
 </code></pre></div>
 <h2 id="_4">نسخه<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
@@ -1029,9 +1026,9 @@
 </code></pre></div>
 <h2 id="_5">لینک‌ها<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="https://pypi.org/project/pydump-dd/">PyPI — pydump-dd</a></li>
-<li><a href="https://github.com/ardavanshamroshan/pydump">GitHub — pydump</a></li>
-<li><a href="https://ardavanshamroshan.github.io/pydd/fa/api/">API pydd</a></li>
+<li><a href="https://pypi.org/project/pydump-dd/"><bdi dir="ltr">PyPI</bdi> — <bdi dir="ltr">pydump-dd</bdi></a></li>
+<li><a href="https://github.com/ardavanshamroshan/pydump"><bdi dir="ltr">GitHub</bdi> — <bdi dir="ltr">pydump</bdi></a></li>
+<li><a href="https://ardavanshamroshan.github.io/pydd/fa/api/"><bdi dir="ltr">API pydd</bdi></a></li>
 </ul>
 
 

@@ -1,6 +1,6 @@
 
 <!doctype html>
-<html lang="fa" class="no-js">
+<html lang="fa" dir="rtl" class="no-js">
   <head>
 
 
@@ -77,11 +77,7 @@
 
 
 
-      <link rel="stylesheet" href="../../library/site.min.css">
-
-      <link rel="stylesheet" href="../../stylesheets/library.css">
-
-      <link rel="stylesheet" href="../../library/compact.css">
+      <link rel="stylesheet" href="../../library/site.min.css?v=fa2">
 
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
 
@@ -89,12 +85,11 @@
 
 
 
-  <link rel="preload" href="/library/Estedad-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" type="image/svg+xml" sizes="any" href="../../library/marks/pydump.svg">
   <link rel="apple-touch-icon" href="../../library/marks/pydump-180.png">
 
     <script type="module">
-      import { syncHeading, setupPackageSearch } from './../../library/controls.js?v=fast1'
+      import { syncHeading, setupPackageSearch } from './../../library/controls.js?v=fa2'
       setupPackageSearch()
       syncHeading()
       window.addEventListener('hashchange', syncHeading)
@@ -198,6 +193,7 @@
     
       <a
         href="../../features/"
+        lang="en" dir="ltr"
         rel="alternate" hreflang="en"
         class="mint-lang__btn"
         title="English"
@@ -205,6 +201,7 @@
     
       <a
         href="./"
+        lang="fa" dir="ltr"
         rel="alternate" hreflang="fa"
         class="mint-lang__btn mint-lang__btn--active"
         title="فارسی"
@@ -863,18 +860,18 @@
 <h1 id="_1">امکانات<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
 <h2 id="_2">قابلیت‌های اصلی<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>بدون وابستگی</strong> — فقط stdlib</li>
-<li><strong>ترمینال-first</strong> — درخت کامل در log (بدون UI collapse)</li>
+<li><strong>بدون وابستگی</strong> — فقط <bdi dir="ltr">stdlib</bdi></li>
+<li><strong>ترمینال-<bdi dir="ltr">first</bdi></strong> — درخت کامل در <bdi dir="ltr">log</bdi> (بدون <bdi dir="ltr">UI collapse</bdi>)</li>
 <li><strong>ساختار خوانا</strong> — <code>"key" =&gt; value</code> با برچسب نوع (<code>dict:3</code>, <code>list:2</code>)</li>
-<li><strong>tip محل فراخوانی</strong> — <code>$variable · kind · type</code> و <code>// file:line</code></li>
-<li><strong>رنگ ANSI</strong> — وقتی stderr TTY است؛ <code>NO_COLOR</code> رعایت می‌شود</li>
-<li><strong>globals شبیه Laravel</strong> — <code>import pydump</code> → <code>dd</code> / <code>dump</code> در builtins</li>
-<li><strong>چند مقدار</strong> — positional و keyword جدا</li>
-<li><strong>سقف عمق</strong> — پیش‌فرض 4؛ جلوگیری از hang روی object بزرگ</li>
-<li><strong>تشخیص cycle</strong> — <code>&lt;recursion TypeName&gt;</code></li>
-<li><strong>هسته مشترک</strong> — همان <code>DumpNode</code> برای HTML <a href="https://pypi.org/project/pydd-web/">pydd</a></li>
+<li><strong><bdi dir="ltr">tip</bdi> محل فراخوانی</strong> — <code>$variable · kind · type</code> و <code>// file:line</code></li>
+<li><strong>رنگ <bdi dir="ltr">ANSI</bdi></strong> — وقتی <bdi dir="ltr">stderr TTY</bdi> است؛ <code>NO_COLOR</code> رعایت می‌شود</li>
+<li><strong><bdi dir="ltr">globals</bdi> شبیه <bdi dir="ltr">Laravel</bdi></strong> — <code>import pydump</code> → <code>dd</code> / <code>dump</code> در <bdi dir="ltr">builtins</bdi></li>
+<li><strong>چند مقدار</strong> — <bdi dir="ltr">positional</bdi> و <bdi dir="ltr">keyword</bdi> جدا</li>
+<li><strong>سقف عمق</strong> — پیش‌فرض 4؛ جلوگیری از <bdi dir="ltr">hang</bdi> روی <bdi dir="ltr">object</bdi> بزرگ</li>
+<li><strong>تشخیص <bdi dir="ltr">cycle</bdi></strong> — <code>&lt;recursion TypeName&gt;</code></li>
+<li><strong>هسته مشترک</strong> — همان <code>DumpNode</code> برای <bdi dir="ltr">HTML</bdi> <a href="https://pypi.org/project/pydd-web/"><bdi dir="ltr">pydd</bdi></a></li>
 </ul>
-<h2 id="inspect">چه چیز inspect می‌شود<a class="headerlink" href="#inspect" title="Permanent link">&para;</a></h2>
+<h2 id="inspect">چه چیز <bdi dir="ltr">inspect</bdi> می‌شود<a class="headerlink" href="#inspect" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -884,28 +881,28 @@
 </thead>
 <tbody>
 <tr>
-<td>dict</td>
-<td>فرزند keyed، برچسب <code>dict:N</code></td>
+<td dir="ltr" lang="en"><bdi dir="ltr">dict</bdi></td>
+<td>فرزند <bdi dir="ltr">keyed</bdi>، برچسب <code>dict:N</code></td>
 </tr>
 <tr>
-<td>list / tuple / set</td>
-<td>فرزند indexed</td>
+<td dir="ltr" lang="en"><bdi dir="ltr">list / tuple / set</bdi></td>
+<td>فرزند <bdi dir="ltr">indexed</bdi></td>
 </tr>
 <tr>
-<td>class</td>
-<td>module، bases، attributeهای public</td>
+<td dir="ltr" lang="en"><bdi dir="ltr">class</bdi></td>
+<td><bdi dir="ltr">module</bdi>، <bdi dir="ltr">bases</bdi>، <bdi dir="ltr">attribute</bdi>های <bdi dir="ltr">public</bdi></td>
 </tr>
 <tr>
-<td>function / method</td>
-<td>نام، module، signature، فایل</td>
+<td dir="ltr" lang="en"><bdi dir="ltr">function / method</bdi></td>
+<td>نام، <bdi dir="ltr">module</bdi>، <bdi dir="ltr">signature</bdi>، فایل</td>
 </tr>
 <tr>
-<td>instance</td>
-<td><code>__dict__</code> / <code>__slots__</code> public</td>
+<td dir="ltr" lang="en"><bdi dir="ltr">instance</bdi></td>
+<td dir="ltr" lang="en"><code>__dict__</code> / <code>__slots__</code> <bdi dir="ltr">public</bdi></td>
 </tr>
 <tr>
-<td>scalar</td>
-<td>None، bool، int، float، str (str تا 160 کاراکتر)</td>
+<td dir="ltr" lang="en"><bdi dir="ltr">scalar</bdi></td>
+<td><bdi dir="ltr">None</bdi>، <bdi dir="ltr">bool</bdi>، <bdi dir="ltr">int</bdi>، <bdi dir="ltr">float</bdi>، <bdi dir="ltr">str</bdi> (<bdi dir="ltr">str</bdi> تا 160 کاراکتر)</td>
 </tr>
 </tbody>
 </table>
@@ -919,34 +916,34 @@
 </thead>
 <tbody>
 <tr>
-<td><code>NO_COLOR=1</code></td>
+<td dir="ltr" lang="en"><code>NO_COLOR=1</code></td>
 <td>متن ساده</td>
 </tr>
 <tr>
-<td><code>FORCE_COLOR=1</code></td>
-<td>ANSI حتی بدون TTY</td>
+<td dir="ltr" lang="en"><code>FORCE_COLOR=1</code></td>
+<td><bdi dir="ltr">ANSI</bdi> حتی بدون <bdi dir="ltr">TTY</bdi></td>
 </tr>
 </tbody>
 </table>
 <h2 id="_4">موارد استفاده<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <ul>
 <li>اسکریپت و ابزار</li>
-<li>management command</li>
-<li>تست و notebook (مراقب <code>dd()</code>)</li>
-<li>log CI با <code>NO_COLOR=1</code></li>
+<li><bdi dir="ltr">management command</bdi></li>
+<li>تست و <bdi dir="ltr">notebook</bdi> (مراقب <code>dd()</code>)</li>
+<li><bdi dir="ltr">log CI</bdi> با <code>NO_COLOR=1</code></li>
 </ul>
 <h2 id="_5">محدودیت‌ها<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <div class="admonition warning">
-<p class="admonition-title">Warning</p>
+<p class="admonition-title" dir="ltr" lang="en"><bdi dir="ltr">Warning</bdi></p>
 <ul>
-<li><strong>بدون HTML</strong> — <a href="https://ardavanshamroshan.github.io/pydd/">pydd</a></li>
-<li><strong><code>dd()</code> process را متوقف می‌کند</strong></li>
-<li><strong>بدون syntax highlight</strong></li>
-<li><strong>attribute خصوصی skip</strong></li>
+<li><strong>بدون <bdi dir="ltr">HTML</bdi></strong> — <a href="https://ardavanshamroshan.github.io/pydd/"><bdi dir="ltr">pydd</bdi></a></li>
+<li><strong><code>dd()</code> <bdi dir="ltr">process</bdi> را متوقف می‌کند</strong></li>
+<li><strong>بدون <bdi dir="ltr">syntax highlight</bdi></strong></li>
+<li><strong><bdi dir="ltr">attribute</bdi> خصوصی <bdi dir="ltr">skip</bdi></strong></li>
 <li><strong>عمق محدود</strong></li>
 </ul>
 </div>
-<h2 id="pydd">رابطه با pydd<a class="headerlink" href="#pydd" title="Permanent link">&para;</a></h2>
+<h2 id="pydd">رابطه با <bdi dir="ltr">pydd</bdi><a class="headerlink" href="#pydd" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pydump   → ترمینال
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>pydd     → pydump + HTML + فریم‌ورک
 </code></pre></div>
@@ -955,20 +952,20 @@
 <thead>
 <tr>
 <th>بسته</th>
-<th>PyPI</th>
+<th dir="ltr" lang="en"><bdi dir="ltr">PyPI</bdi></th>
 <th>مستندات</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>pydump</td>
-<td><a href="https://pypi.org/project/pydump-dd/">pydump-dd</a></td>
+<td dir="ltr" lang="en"><bdi dir="ltr">pydump</bdi></td>
+<td dir="ltr" lang="en"><a href="https://pypi.org/project/pydump-dd/"><bdi dir="ltr">pydump-dd</bdi></a></td>
 <td>همین‌جا</td>
 </tr>
 <tr>
-<td>pydd</td>
-<td><a href="https://pypi.org/project/pydd-web/">pydd-web</a></td>
-<td><a href="https://ardavanshamroshan.github.io/pydd/">pydd</a></td>
+<td dir="ltr" lang="en"><bdi dir="ltr">pydd</bdi></td>
+<td dir="ltr" lang="en"><a href="https://pypi.org/project/pydd-web/"><bdi dir="ltr">pydd-web</bdi></a></td>
+<td dir="ltr" lang="en"><a href="https://ardavanshamroshan.github.io/pydd/"><bdi dir="ltr">pydd</bdi></a></td>
 </tr>
 </tbody>
 </table>

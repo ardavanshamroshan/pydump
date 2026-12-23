@@ -1,6 +1,6 @@
 
 <!doctype html>
-<html lang="fa" class="no-js">
+<html lang="fa" dir="rtl" class="no-js">
   <head>
 
 
@@ -77,11 +77,7 @@
 
 
 
-      <link rel="stylesheet" href="../../library/site.min.css">
-
-      <link rel="stylesheet" href="../../stylesheets/library.css">
-
-      <link rel="stylesheet" href="../../library/compact.css">
+      <link rel="stylesheet" href="../../library/site.min.css?v=fa2">
 
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
 
@@ -89,12 +85,11 @@
 
 
 
-  <link rel="preload" href="/library/Estedad-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" type="image/svg+xml" sizes="any" href="../../library/marks/pydump.svg">
   <link rel="apple-touch-icon" href="../../library/marks/pydump-180.png">
 
     <script type="module">
-      import { syncHeading, setupPackageSearch } from './../../library/controls.js?v=fast1'
+      import { syncHeading, setupPackageSearch } from './../../library/controls.js?v=fa2'
       setupPackageSearch()
       syncHeading()
       window.addEventListener('hashchange', syncHeading)
@@ -198,6 +193,7 @@
     
       <a
         href="../../getting-started/"
+        lang="en" dir="ltr"
         rel="alternate" hreflang="en"
         class="mint-lang__btn"
         title="English"
@@ -205,6 +201,7 @@
     
       <a
         href="./"
+        lang="fa" dir="ltr"
         rel="alternate" hreflang="fa"
         class="mint-lang__btn mint-lang__btn--active"
         title="فارسی"
@@ -866,7 +863,7 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>pydump-dd
 </code></pre></div>
 <h2 id="_3">۲. اسکریپت<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
-<p><code>main.py</code>:</p>
+<p dir="ltr" lang="en"><code>main.py</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pydump</span>  <span class="c1"># بعد از این dd/dump همه‌جا (شبیه Laravel)</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">user</span> <span class="o">=</span> <span class="p">{</span>
@@ -890,21 +887,21 @@
 <h2 id="_5">۴. دامپ و توقف<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">dd</span><span class="p">(</span><span class="n">user</span><span class="p">)</span>  <span class="c1"># همان خروجی، سپس کد خروج 1</span>
 </code></pre></div>
-<p>مثل <code>dd()</code> لاراول — بعد از inspect متوقف می‌شود.</p>
+<p>مثل <code>dd()</code> لاراول — بعد از <bdi dir="ltr">inspect</bdi> متوقف می‌شود.</p>
 <div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p><code>dd()</code> باعث <code>SystemExit(1)</code> می‌شود. در production استفاده نکنید.</p>
+<p class="admonition-title" dir="ltr" lang="en"><bdi dir="ltr">Warning</bdi></p>
+<p><code>dd()</code> باعث <code>SystemExit(1)</code> می‌شود. در <bdi dir="ltr">production</bdi> استفاده نکنید.</p>
 </div>
-<h2 id="import">۵. import صریح (اختیاری)<a class="headerlink" href="#import" title="Permanent link">&para;</a></h2>
+<h2 id="import">۵. <bdi dir="ltr">import</bdi> صریح (اختیاری)<a class="headerlink" href="#import" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pydump</span><span class="w"> </span><span class="kn">import</span> <span class="n">dd</span><span class="p">,</span> <span class="n">dump</span><span class="p">,</span> <span class="n">render_text</span><span class="p">,</span> <span class="n">configure</span>
 </code></pre></div>
-<p>برای IDE و type checker بهتر است.</p>
+<p>برای <bdi dir="ltr">IDE</bdi> و <bdi dir="ltr">type checker</bdi> بهتر است.</p>
 <h2 id="_6">گام بعد<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../features/">امکانات</a></li>
-<li><a href="../api/">مرجع API</a></li>
+<li><a href="../api/">مرجع <bdi dir="ltr">API</bdi></a></li>
 <li><a href="../demo/">دمو</a></li>
-<li><a href="https://ardavanshamroshan.github.io/pydd/">مستندات pydd</a> — HTML برای وب</li>
+<li><a href="https://ardavanshamroshan.github.io/pydd/">مستندات <bdi dir="ltr">pydd</bdi></a> — <bdi dir="ltr">HTML</bdi> برای وب</li>
 </ul>
 <h2 id="_7">لینک‌ها<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
 <table>
@@ -916,12 +913,12 @@
 </thead>
 <tbody>
 <tr>
-<td>PyPI</td>
-<td><a href="https://pypi.org/project/pydump-dd/">pypi.org/project/pydump-dd</a></td>
+<td dir="ltr" lang="en"><bdi dir="ltr">PyPI</bdi></td>
+<td dir="ltr" lang="en"><a href="https://pypi.org/project/pydump-dd/"><bdi dir="ltr">pypi.org/project/pydump-dd</bdi></a></td>
 </tr>
 <tr>
-<td>GitHub</td>
-<td><a href="https://github.com/ardavanshamroshan/pydump">github.com/ardavanshamroshan/pydump</a></td>
+<td dir="ltr" lang="en"><bdi dir="ltr">GitHub</bdi></td>
+<td dir="ltr" lang="en"><a href="https://github.com/ardavanshamroshan/pydump"><bdi dir="ltr">github.com/ardavanshamroshan/pydump</bdi></a></td>
 </tr>
 </tbody>
 </table>
