@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 from typing import Any
@@ -39,8 +40,14 @@ def dump(*args: Any, **kwargs: Any) -> None:
 
 
 def dd(*args: Any, **kwargs: Any) -> None:
-    """Dump to stderr, then SystemExit(1)."""
-    print(render_text(*args, **kwargs), file=sys.stderr)
+    """Show the dump and stop the current pytest session or CLI process."""
+    text = render_text(*args, **kwargs)
+    # A child process may inherit PYTEST_CURRENT_TEST without running pytest.
+    pytest = sys.modules.get('pytest')
+    if pytest is not None and 'PYTEST_CURRENT_TEST' in os.environ:
+        # The exit reason is visible even when pytest captures both streams.
+        pytest.exit(f'dd()\n{text}\n', returncode=1)
+    print(text, file=sys.stderr)
     raise SystemExit(1)
 
 

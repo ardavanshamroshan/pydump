@@ -75,7 +75,7 @@ dict:2 [ // demo.py:1
 |----------|----------|
 | `render_text` | `format_dump` + optional `color` / `source` / `skip_packages` |
 | `dump` | `print(..., file=sys.stderr)` |
-| `dd` | `dump` then `raise SystemExit(1)` |
+| `dd` | Use `pytest.exit` with the dump as the reason during tests and fixtures. Otherwise print to stderr and raise `SystemExit(1)`. |
 | `configure` | sets `_PROJECT_ROOT` in `core.py` |
 | `install_helpers` | inject `dd` / `dump` into builtins |
 

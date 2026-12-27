@@ -1,6 +1,6 @@
 [project]
 name = "pydump-dd"
-version = "0.2.4"
+version = "0.2.5"
 description = "Structured dump-and-die for Python — terminal (ANSI) only, stdlib only"
 readme = "README.md"
 requires-python = ">=3.10"

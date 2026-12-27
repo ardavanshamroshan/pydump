@@ -51,8 +51,8 @@ wheels = [
 ]
 
 [[package]]
-name = "pydump"
-version = "0.2.0"
+name = "pydump-dd"
+version = "0.2.5"
 source = { editable = "." }
 
 [package.optional-dependencies]

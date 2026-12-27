@@ -1,5 +1,8 @@
 """Smoke tests for pydump."""
 
+import subprocess
+import sys
+
 import pytest
 from pydump import configure, dump, dd, render_text
 
@@ -38,10 +41,59 @@ def test_dump_stderr(capsys):
     assert 'hello' in err
 
 
-def test_dd_exits():
+def test_cli_dd_exits(monkeypatch, capsys):
+    monkeypatch.delenv('PYTEST_CURRENT_TEST')
     with pytest.raises(SystemExit) as ei:
         dd({'a': 1})
     assert ei.value.code == 1
+    assert 'dict:1' in capsys.readouterr().err
+
+
+def test_cli_child_inherits_test_environment():
+    result = subprocess.run(
+        [sys.executable, '-c', "from pydump import dd; dd('child')"],
+        capture_output=True, text=True, timeout=15,
+    )
+    assert result.returncode == 1
+    assert 'child' in result.stderr
+    assert 'Traceback' not in result.stderr
+
+
+@pytest.mark.parametrize('phase', ['setup', 'call', 'teardown'])
+def test_dd_stops_pytest_with_default_capture(tmp_path, phase):
+    test = tmp_path / 'test_example.py'
+    test.write_text(f"""
+import pytest
+from pydump import dd
+
+def probe(phase):
+    if phase == {phase!r}:
+        value = {{'items': ['visible']}}
+        dd(value, count=2)
+
+@pytest.fixture
+def sample():
+    probe('setup')
+    yield
+    probe('teardown')
+
+def test_first(sample):
+    probe('call')
+
+def test_later(sample):
+    open('ran_later', 'w').close()
+""")
+    result = subprocess.run(
+        [sys.executable, '-m', 'pytest', test.name], cwd=tmp_path,
+        capture_output=True, text=True, timeout=30,
+    )
+    output = result.stdout + result.stderr
+    assert result.returncode == 1, output
+    assert not (tmp_path / 'ran_later').exists()
+    assert output.count('visible') == 1, output
+    assert 'test_example.py:8' in output
+    assert '$value' in output and '$count' in output
+    assert 'SystemExit' not in output and 'AssertionError' not in output
 
 
 def test_builtins_helpers():
@@ -50,8 +102,9 @@ def test_builtins_helpers():
     assert builtins.dd is dd
     assert builtins.dump is dump
     dump('via-builtin')
-    with pytest.raises(SystemExit):
-        dd('via-builtin')
+    with pytest.raises(pytest.exit.Exception) as exc:
+        builtins.dd('via-builtin')
+    assert exc.value.returncode == 1
 
 
 def test_tip_on_header_not_after_close():

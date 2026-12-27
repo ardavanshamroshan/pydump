@@ -52,7 +52,7 @@ dd(user)  # same output, then exit code 1
 Use `dd()` when you want to stop after inspecting — like Laravel's `dd()`.
 
 !!! warning
-    `dd()` raises `SystemExit(1)`. Do not use in production request handlers.
+    In a script, `dd()` raises `SystemExit(1)`. In a pytest test or fixture, it displays the dump and stops the session with exit code 1. Do not use in production request handlers.
 
 ## 5. Explicit imports (optional)
 

@@ -5,10 +5,16 @@
 | تابع | توضیح |
 |------|--------|
 | `dump(*args, **kwargs)` | دامپ روی **stderr**، ادامه اجرا |
-| `dd(*args, **kwargs)` | مثل `dump`، سپس `SystemExit(1)` |
+| `dd(*args, **kwargs)` | نمایش دامپ و توقف pytest یا `SystemExit(1)` در اسکریپت |
 | `render_text(*args, color=None, **kwargs)` | رشته دامپ؛ بدون I/O و exit |
 | `configure(project_root=...)` | مسیر پایه tipهای `// file:line` |
 | `install_helpers()` | تزریق `dd`/`dump` به builtins |
+
+## اشکال‌زدایی در pytest
+
+در تست یا fixture از `dd()` استفاده کنید و `python -m pytest` را بدون گزینهٔ اضافی اجرا کنید.
+pytest مقدارها و محل فراخوانی را نشان می‌دهد و کل اجرای تست‌ها را با کد ۱ متوقف می‌کند.
+برای ادامهٔ اجرای تست‌ها از `dump()` استفاده کنید. خروجی آن طبق تنظیمات pytest ضبط می‌شود.
 
 ## helperهای سطح پایین
 

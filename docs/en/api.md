@@ -5,10 +5,26 @@
 | Function | Description |
 |----------|-------------|
 | `dump(*args, **kwargs)` | Write formatted dump to **stderr**, continue execution |
-| `dd(*args, **kwargs)` | Same as `dump`, then `SystemExit(1)` |
+| `dd(*args, **kwargs)` | Show the dump and stop pytest or raise `SystemExit(1)` in a script |
 | `render_text(*args, color=None, **kwargs)` | Return dump string; no I/O, no exit |
 | `configure(project_root=...)` | Base path for relative `// file:line` tips |
 | `install_helpers()` | Inject `dd` / `dump` into builtins (auto on `import pydump`) |
+
+## Debugging pytest tests
+
+Call `dd()` in a test or fixture and run `python -m pytest` as usual.
+Pytest shows the values and source location, then stops the session with exit code 1.
+No capture flags or plugin configuration are needed.
+
+```python
+from pydump import dd
+
+def test_profile():
+    profile = {"name": "Alice"}
+    dd(profile)
+```
+
+Use `dump()` to continue running tests. Normal pytest output capture applies to `dump()`.
 
 ## Lower-level helpers
 
