@@ -26,7 +26,6 @@ def project_root() -> Path:
 
 
 def _first_user_frame(*, skip_packages: tuple[str, ...] = ()) -> FrameType | None:
-    root = project_root()
     skip = (_PACKAGE, *(Path(p).resolve() for p in skip_packages if Path(p).exists()))
     for frame_info in inspect.stack()[1:]:
         raw = frame_info.filename
@@ -320,6 +319,11 @@ def inspect_value(
     """Walk value → DumpNode tree (used by text + HTML formatters)."""
     if depth >= max_depth:
         return _truncated_node(value)
+
+    # Framework objects often reference whole driver modules. Keep their names
+    # without expanding every global unless the caller asked to dump the module.
+    if depth > 0 and inspect.ismodule(value):
+        return DumpNode(kind='scalar', text=f'<module {value.__name__}>', scalar_kind='other')
 
     if seen is None:
         seen = set()

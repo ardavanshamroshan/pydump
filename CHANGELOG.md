@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.2.6] - 2026-12-27
+
+- Summarize nested Python modules by name so SQLAlchemy result dumps stay small. Direct module dumps still show public attributes.
+
 ## [0.2.5] - 2026-12-27
 
 ### Added

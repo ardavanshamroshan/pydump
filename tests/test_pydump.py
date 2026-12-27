@@ -4,7 +4,8 @@ import subprocess
 import sys
 
 import pytest
-from pydump import configure, dump, dd, render_text
+
+from pydump import configure, dd, dump, render_text
 
 
 def test_render_text_dict():
@@ -52,7 +53,7 @@ def test_cli_dd_exits(monkeypatch, capsys):
 def test_cli_child_inherits_test_environment():
     result = subprocess.run(
         [sys.executable, '-c', "from pydump import dd; dd('child')"],
-        capture_output=True, text=True, timeout=15,
+        capture_output=True, text=True, check=False, timeout=15,
     )
     assert result.returncode == 1
     assert 'child' in result.stderr
@@ -85,7 +86,7 @@ def test_later(sample):
 """)
     result = subprocess.run(
         [sys.executable, '-m', 'pytest', test.name], cwd=tmp_path,
-        capture_output=True, text=True, timeout=30,
+        capture_output=True, text=True, check=False, timeout=30,
     )
     output = result.stdout + result.stderr
     assert result.returncode == 1, output
@@ -181,10 +182,22 @@ def test_inspect_value_respects_max_depth():
     assert not has_truncated(deep)
 
 
+def test_nested_modules_are_summarized_but_direct_dumps_show_attributes():
+    from types import ModuleType
+
+    driver = ModuleType('example_driver')
+    driver.constants = list(range(1000))
+    text = render_text({'driver': driver}, color=False)
+    assert '<module example_driver>' in text
+    assert 'constants' not in text
+    assert 'constants' in render_text(driver, color=False)
+
+
 def test_inspect_sqlalchemy_result_bounded():
     sqlalchemy = pytest.importorskip('sqlalchemy')
-    from pydump import inspect_value, render_text
     import signal
+
+    from pydump import inspect_value, render_text
 
     engine = sqlalchemy.create_engine('sqlite:///:memory:')
     with engine.connect() as conn:

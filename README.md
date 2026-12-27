@@ -8,6 +8,12 @@ Inspect Python values in your terminal. Use `dump()` when the script should cont
 
 [English documentation](https://ardavanshamroshan.github.io/pydump/) · [فارسی](https://ardavanshamroshan.github.io/pydump/fa/) · [PyPI](https://pypi.org/project/pydump-dd/) · [GitHub releases](https://github.com/ardavanshamroshan/pydump/releases)
 
+## Install 0.2.6 from GitHub Releases
+
+```bash
+python -m pip install https://github.com/ardavanshamroshan/pydump/releases/download/v0.2.6/pydump_dd-0.2.6-py3-none-any.whl
+```
+
 ## Try it in a terminal
 
 Use a Python 3.10+ virtual environment. Install `pydump-dd` and import `pydump`.

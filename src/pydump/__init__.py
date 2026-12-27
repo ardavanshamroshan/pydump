@@ -27,7 +27,7 @@ __all__ = [
     'value_kind',
     'value_type_name',
 ]
-__version__ = '0.2.5'
+__version__ = '0.2.6'
 
 # Laravel-style: ``dd()`` / ``dump()`` without per-file import after ``import pydump``.
 install_helpers()
