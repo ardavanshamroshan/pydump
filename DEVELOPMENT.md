@@ -75,11 +75,16 @@ dict:2 [ // demo.py:1
 |----------|----------|
 | `render_text` | `format_dump` + optional `color` / `source` / `skip_packages` |
 | `dump` | `print(..., file=sys.stderr)` |
-| `dd` | Use `pytest.exit` with the dump as the reason during tests and fixtures. Otherwise print to stderr and raise `SystemExit(1)`. |
+| `dd` | Use the pytest plugin during tests and fixtures, with `pytest.exit` as a fallback. Otherwise print to stderr and raise `SystemExit(1)`. |
 | `configure` | sets `_PROJECT_ROOT` in `core.py` |
 | `install_helpers` | inject `dd` / `dump` into builtins |
 
 ## Testing
+
+The standalone `_pydump_pytest` entry point avoids importing `pydump` and
+installing global helpers in unrelated tests. It catches only its own
+`DumpExit`, lets pytest finish cleanup and writes the dump after the summary.
+Install the package in the test environment to register the entry point.
 
 ```bash
 cd pydump

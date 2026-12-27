@@ -64,7 +64,7 @@ pip install -U pydump-dd
 |------|--------|
 | `ModuleNotFoundError` | **`pydump-dd`** نصب کنید |
 | hang روی object بزرگ | >= 0.2.2 |
-| بدون `$variable` | >= 0.2.2 |
+| بدون نام متغیر | >= 0.2.2 |
 
 ## لینک‌ها
 

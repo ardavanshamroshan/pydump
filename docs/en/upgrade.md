@@ -94,7 +94,7 @@ dependencies = ["pydump-dd>=0.2.4,<0.3"]
 |-------|-----|
 | `ModuleNotFoundError: pydump` | Install **`pydump-dd`**, not `pydump` on PyPI |
 | Hang on SQLAlchemy/large objects | Upgrade to >= 0.2.2 (max depth) |
-| Tips missing `$variable` | Upgrade to >= 0.2.2 |
+| Tips missing the variable name | Upgrade to >= 0.2.2 |
 | Tip after `]` instead of header | Upgrade to >= 0.2.1 |
 
 ## Links

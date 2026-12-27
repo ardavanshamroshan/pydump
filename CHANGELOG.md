@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.7] - 2026-12-27
+
+- Show Python variable names without adding a dollar sign to dump labels.
+- Restore the previous pytest marker and release dump tracebacks after an early stop, including when a second dump happens in fixture cleanup.
+- Show configured mock children, call and await counts without invoking mocked container methods.
+- Keep labels aligned when a dump argument contains another function call.
+- Display pytest dumps once with a single source location and terminal colors using the pydump pytest plugin.
+
 ## [0.2.6] - 2026-12-27
 
 - Summarize nested Python modules by name so SQLAlchemy result dumps stay small. Direct module dumps still show public attributes.

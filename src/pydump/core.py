@@ -6,6 +6,7 @@ import ast
 import inspect
 import linecache
 import os
+import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 from types import FrameType
@@ -69,8 +70,6 @@ def _expr_name(node: ast.AST) -> str | None:
     if isinstance(node, ast.Call):
         base = _expr_name(node.func)
         return f'{base}(…)' if base else None
-    if isinstance(node, ast.Constant):
-        return repr(node.value)
     return None
 
 
@@ -83,12 +82,17 @@ def _call_arg_names(line: str) -> list[str | None]:
     except SyntaxError:
         return []
 
-    call: ast.Call | None = None
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Call):
-            call = node
-    if call is None:
+    # Nested calls belong to arguments, not to the outer dump's argument list.
+    calls = [node for node in ast.walk(tree) if isinstance(node, ast.Call)]
+    if not calls:
         return []
+    call = calls[0]
+    for node in calls:
+        func = node.func
+        name = func.id if isinstance(func, ast.Name) else getattr(func, 'attr', None)
+        if name in {'dd', 'dump', 'render_text', 'render_html'}:
+            call = node
+            break
 
     return [_expr_name(arg) for arg in call.args]
 
@@ -104,7 +108,15 @@ def caller_arg_names(*, skip_packages: tuple[str, ...] = ()) -> list[str | None]
     return _call_arg_names(line)
 
 
+def _is_mock(value: Any) -> bool:
+    # isinstance(mock, dict) can be true for a spec, even though items() is a mock.
+    mock = sys.modules.get('unittest.mock')
+    return mock is not None and issubclass(type(value), getattr(mock, 'NonCallableMock', ()))
+
+
 def value_kind(value: Any) -> str:
+    if _is_mock(value):
+        return 'object'
     if isinstance(value, (bool, int, float, str)) or value is None:
         return 'scalar'
     if isinstance(value, dict):
@@ -133,10 +145,10 @@ def value_type_name(value: Any) -> str:
 
 
 def describe_value(value: Any, *, name: str | None = None) -> str:
-    """Human summary: ``$connection · object · CursorResult``."""
+    """Human summary: ``connection · object · CursorResult``."""
     parts: list[str] = []
     if name:
-        parts.append(f'${name}')
+        parts.append(name)
     parts.append(value_kind(value))
     parts.append(value_type_name(value))
     return ' · '.join(parts)
@@ -202,7 +214,7 @@ def _scalar_node(value: Any) -> DumpNode:
 def _public_attrs(mapping: dict[str, Any]) -> dict[str, Any]:
     return {
         k: v for k, v in mapping.items()
-        if not k.startswith('_') and not callable(v)
+        if not k.startswith('_') and (not callable(v) or _is_mock(v))
     }
 
 
@@ -270,6 +282,28 @@ def _class_node(
     return DumpNode(kind='object', label=f'{value.__name__} (class)', children=children)
 
 
+def _mock_node(value: Any, *, depth: int, max_depth: int, seen: set[int]) -> DumpNode:
+    # Never look up dynamic mock attributes or evaluate return_value just to render them.
+    state = vars(value)
+    counts = [f"calls={state.get('_mock_call_count', 0)}"]
+    if '_mock_await_count' in state:
+        counts.append(f"awaits={state['_mock_await_count']}")
+    attrs = _public_attrs(state)
+    history = attrs.get('method_calls')
+    if issubclass(type(history), list) and not list.__len__(history):
+        del attrs['method_calls']
+    for name, child in state.get('_mock_children', {}).items():
+        if not name.startswith('_') and _is_mock(child):
+            attrs.setdefault(name, child)
+    children = [
+        (f'attr:{key}', inspect_value(v, depth=depth + 1, max_depth=max_depth, seen=seen))
+        for key, v in attrs.items()
+    ]
+    return DumpNode(
+        kind='object', label=f"{type(value).__name__} ({', '.join(counts)})", children=children,
+    )
+
+
 def _instance_node(
     value: Any,
     *,
@@ -319,6 +353,13 @@ def inspect_value(
     """Walk value → DumpNode tree (used by text + HTML formatters)."""
     if depth >= max_depth:
         return _truncated_node(value)
+
+    if _is_mock(value):
+        if seen is None:
+            seen = set()
+        if id(value) in seen:
+            return DumpNode(kind='recursion', text=f'<recursion {type(value).__name__}>')
+        return _mock_node(value, depth=depth, max_depth=max_depth, seen=seen | {id(value)})
 
     # Framework objects often reference whole driver modules. Keep their names
     # without expanding every global unless the caller asked to dump the module.

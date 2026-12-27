@@ -11,7 +11,7 @@ from pydump.core import caller_frame, set_project_root
 from pydump.helpers import install_helpers as _install_helpers
 from pydump.text import format_dump
 
-__all__ = ['dd', 'dump', 'configure', 'render_text', 'install_helpers']
+__all__ = ['configure', 'dd', 'dump', 'install_helpers', 'render_text']
 
 
 def configure(*, project_root: Path | str | None = None) -> None:
@@ -27,11 +27,28 @@ def render_text(
     **kwargs: Any,
 ) -> str:
     """Build dump text without printing or exiting."""
+    return _render(
+        False, *args, color=color, source=source, skip_packages=skip_packages, **kwargs,
+    )
+
+
+def _render(
+    compact: bool,
+    /,
+    *args: Any,
+    color: bool | None = None,
+    source: str | None = None,
+    skip_packages: tuple[str, ...] = (),
+    **kwargs: Any,
+) -> str:
     labels = [None] * len(args) + [str(k) for k in kwargs]
     values = list(args) + list(kwargs.values())
     if source is None:
         source = caller_frame(skip_packages=skip_packages)
-    return format_dump(*values, labels=labels, color=color, source=source, skip_packages=skip_packages)
+    return format_dump(
+        *values, labels=labels, color=color, source=source,
+        skip_packages=skip_packages, compact=compact,
+    )
 
 
 def dump(*args: Any, **kwargs: Any) -> None:
@@ -41,13 +58,16 @@ def dump(*args: Any, **kwargs: Any) -> None:
 
 def dd(*args: Any, **kwargs: Any) -> None:
     """Show the dump and stop the current pytest session or CLI process."""
-    text = render_text(*args, **kwargs)
     # A child process may inherit PYTEST_CURRENT_TEST without running pytest.
     pytest = sys.modules.get('pytest')
     if pytest is not None and 'PYTEST_CURRENT_TEST' in os.environ:
-        # The exit reason is visible even when pytest captures both streams.
-        pytest.exit(f'dd()\n{text}\n', returncode=1)
-    print(text, file=sys.stderr)
+        plugin = sys.modules.get('_pydump_pytest')
+        if plugin is not None and (color := plugin.terminal_color.get()) is not None:
+            kwargs.setdefault('color', color and not os.environ.get('NO_COLOR'))
+            raise plugin.DumpExit(_render(True, *args, **kwargs), returncode=1)
+        # Preserve a visible dump when pytest plugin autoload is disabled.
+        pytest.exit(_render(True, *args, **kwargs), returncode=1)
+    print(render_text(*args, **kwargs), file=sys.stderr)
     raise SystemExit(1)
 
 

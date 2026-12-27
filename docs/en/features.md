@@ -5,7 +5,7 @@
 - **Zero dependencies** — stdlib only; easy to ship in any project
 - **Terminal-first** — full tree expansion in logs (no fake collapse UI)
 - **Readable structure** — `"key" => value` layout with typed labels (`dict:3`, `list:2`)
-- **Call-site tips** — `$variable · kind · type` and `// file:line` on dump header
+- **Call-site tips** — `variable · kind · type` and `// file:line` on dump header
 - **ANSI colors** — 24-bit colors when stderr is a TTY; respects `NO_COLOR`
 - **Laravel-style globals** — `import pydump` injects `dd` / `dump` into builtins
 - **Multiple values** — positional and keyword args each get a dump block

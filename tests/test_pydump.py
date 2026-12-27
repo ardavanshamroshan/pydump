@@ -73,7 +73,8 @@ def probe(phase):
         dd(value, count=2)
 
 @pytest.fixture
-def sample():
+def sample(request):
+    request.addfinalizer(lambda: open('cleaned_up', 'w').close())
     probe('setup')
     yield
     probe('teardown')
@@ -91,9 +92,13 @@ def test_later(sample):
     output = result.stdout + result.stderr
     assert result.returncode == 1, output
     assert not (tmp_path / 'ran_later').exists()
+    assert (tmp_path / 'cleaned_up').exists()
     assert output.count('visible') == 1, output
-    assert 'test_example.py:8' in output
-    assert '$value' in output and '$count' in output
+    assert output.count('test_example.py:8') == 1
+    assert '_pytest.outcomes.Exit' not in output
+    assert 'no tests ran' not in output
+    assert 'value = dict:' in output and 'count = 2' in output
+    assert '$value' not in output and '$count' not in output
     assert 'SystemExit' not in output and 'AssertionError' not in output
 
 
@@ -152,6 +157,13 @@ def test_call_arg_names_from_source():
     assert _call_arg_names('dd(foo.bar)') == ['foo.bar']
 
 
+def test_text_preserves_dollars_in_values_only():
+    price = '$10'
+    text = render_text(price, color=False)
+    assert 'price · scalar · str' in text
+    assert '"$10"' in text and '$price' not in text
+
+
 def test_describe_value():
     from pydump import describe_value, value_kind
 
@@ -161,7 +173,7 @@ def test_describe_value():
     assert value_kind(Widget) == 'class'
     assert value_kind(Widget()) == 'object'
     assert describe_value(Widget(), name='connection') == (
-        '$connection · object · test_describe_value.<locals>.Widget'
+        'connection · object · test_describe_value.<locals>.Widget'
     )
 
 
@@ -219,3 +231,131 @@ def test_inspect_sqlalchemy_result_bounded():
         finally:
             signal.alarm(0)
         assert len(text) < 200_000
+
+
+def test_pytest_literal_and_color(tmp_path):
+    import os
+
+    test = tmp_path / 'test_literal.py'
+    test.write_text("from pydump import dd\ndef test_example():\n    dd('hi')\n")
+    for color in ('yes', 'no'):
+        env = os.environ.copy()
+        env.pop('NO_COLOR', None)
+        result = subprocess.run(
+            [sys.executable, '-m', 'pytest', f'--color={color}', test.name],
+            cwd=tmp_path, env=env, capture_output=True, text=True, check=False, timeout=30,
+        )
+        output = result.stdout + result.stderr
+        assert result.returncode == 1, output
+        assert '1 dump' in output and '_pytest.outcomes.Exit' not in output
+        assert "'hi'" not in output and 'scalar' not in output
+        if color == 'yes':
+            assert '\x1b[38;2;86;219;58mhi' in output
+        else:
+            assert output.splitlines().count('"hi" // test_literal.py:3') == 1
+
+
+def test_plugin_preserves_unrelated_pytest_exit_and_builtins(tmp_path):
+    test = tmp_path / 'test_unrelated.py'
+    test.write_text("""import builtins
+import pytest
+def test_exit():
+    assert not hasattr(builtins, 'dd')
+    pytest.exit('unrelated exit', returncode=7)
+""")
+    result = subprocess.run(
+        [sys.executable, '-m', 'pytest', test.name], cwd=tmp_path,
+        capture_output=True, text=True, check=False, timeout=30,
+    )
+    assert result.returncode == 7
+    assert 'unrelated exit' in result.stdout + result.stderr
+
+
+def test_mock_dump_shows_configured_children_without_calling_them():
+    import asyncio
+    from unittest.mock import AsyncMock, MagicMock, Mock
+
+    users = AsyncMock()
+    users.add = AsyncMock(side_effect=lambda user: user)
+    users.get_by_email.return_value = None
+    sessions = AsyncMock()
+    sessions.revoke_all = AsyncMock(return_value=1)
+    asyncio.run(sessions.revoke_all(1))
+    users_text = render_text(users, color=False)
+    sessions_text = render_text(sessions, color=False)
+    assert '+add' in users_text and '+get_by_email' in users_text
+    assert '+revoke_all' not in users_text and '+add' not in sessions_text
+    assert '+revoke_all => AsyncMock (calls=1, awaits=1)' in sessions_text
+    users.add.assert_not_called()
+    sessions.revoke_all.assert_awaited_once_with(1)
+    for mock in (MagicMock(spec=dict), Mock(spec=dict), AsyncMock(spec=list)):
+        children = dict(vars(mock)['_mock_children'])
+        assert 'calls=0' in render_text(mock, color=False)
+        assert vars(mock)['_mock_children'] == children
+        assert mock.mock_calls == []
+
+
+def test_nested_calls_do_not_relabel_dump_arguments():
+    from pydump.core import _call_arg_names
+
+    assert _call_arg_names('dd(users, len(items), session)') == ['users', 'len(…)', 'session']
+    assert _call_arg_names('print(render_text(users, sessions))') == ['users', 'sessions']
+
+
+def test_repeated_pytest_runs_release_mocks_and_restore_cli(tmp_path):
+    (tmp_path / 'test_inner.py').write_text("""import os
+import weakref
+from unittest.mock import AsyncMock
+import pytest
+from pydump import dd
+from probe import refs
+
+def stop(phase):
+    if phase in os.environ['DUMP_PHASE'].split(','):
+        value = AsyncMock()
+        refs.append(weakref.ref(value))
+        dd(value)
+
+@pytest.fixture
+def service():
+    stop('setup')
+    yield
+    stop('teardown')
+
+def test_one(service):
+    stop('call')
+""")
+    (tmp_path / 'probe.py').write_text("""import gc
+import os
+import sys
+import pytest
+from pydump import dd
+
+refs = []
+if __name__ == '__main__':
+    sys.modules['probe'] = sys.modules[__name__]
+    for phase in ('call', 'setup', 'teardown', 'call,teardown'):
+        os.environ['DUMP_PHASE'] = phase
+        previous = 'outer test' if phase == 'setup' else None
+        if previous:
+            os.environ['PYTEST_CURRENT_TEST'] = previous
+        else:
+            os.environ.pop('PYTEST_CURRENT_TEST', None)
+        assert pytest.main(['test_inner.py', '-q']) == 1
+        gc.collect()
+        assert os.getenv('PYTEST_CURRENT_TEST') == previous
+        assert all(ref() is None for ref in refs)
+    assert len(refs) == 5
+    try:
+        dd('back to CLI')
+    except SystemExit as exc:
+        assert exc.code == 1
+    else:
+        raise AssertionError('missing CLI exit')
+""")
+    result = subprocess.run(
+        [sys.executable, 'probe.py'], cwd=tmp_path,
+        capture_output=True, text=True, check=False, timeout=30,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert 'back to CLI' in result.stderr

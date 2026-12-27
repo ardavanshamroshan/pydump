@@ -37,7 +37,7 @@ For custom formatters (used internally by pydd HTML):
 | `set_project_root(path)` | Same as `configure` at module level |
 | `caller_frame()` | Call-site frame for tip paths |
 | `caller_arg_names()` | AST-inferred variable names from call line |
-| `format_dump_tip(...)` | Build tip string: `file:line · $var · kind · type` |
+| `format_dump_tip(...)` | Build tip string: `file:line · var · kind · type` |
 | `describe_value(value)` | Human-readable kind/type metadata |
 | `value_kind(value)` / `value_type_name(value)` | Type classification helpers |
 

@@ -5,7 +5,7 @@
 - **بدون وابستگی** — فقط stdlib
 - **ترمینال-first** — درخت کامل در log (بدون UI collapse)
 - **ساختار خوانا** — `"key" => value` با برچسب نوع (`dict:3`, `list:2`)
-- **tip محل فراخوانی** — `$variable · kind · type` و `// file:line`
+- **tip محل فراخوانی** — `variable · kind · type` و `// file:line`
 - **رنگ ANSI** — وقتی stderr TTY است؛ `NO_COLOR` رعایت می‌شود
 - **globals شبیه Laravel** — `import pydump` → `dd` / `dump` در builtins
 - **چند مقدار** — positional و keyword جدا

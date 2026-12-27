@@ -99,6 +99,7 @@ def format_dump(
     source: str | None = None,
     color: bool | None = None,
     skip_packages: tuple[str, ...] = (),
+    compact: bool = False,
 ) -> str:
     if color is None:
         color = _use_color()
@@ -118,16 +119,15 @@ def format_dump(
     for index, (label, value) in enumerate(zip(labels, values)):
         if label is None and index < len(arg_names):
             label = arg_names[index]
-        tip_text = format_dump_tip(
-            value,
-            source=source,
-            name=label,
-            skip_packages=skip_packages,
-        )
+        if compact:
+            head = _paint('purple', label, color=color) + ' = ' if label else ''
+            tip_text = source if index == 0 else None
+        else:
+            head = _paint('purple', str(label), color=color) + '\n' if label is not None else ''
+            tip_text = format_dump_tip(
+                value, source=source, name=label, skip_packages=skip_packages,
+            )
         tip = f' {_paint("gray", f"// {tip_text}", color=color)}' if tip_text else ''
-        head = ''
-        if label is not None:
-            head = _paint('purple', str(label), color=color) + '\n'
         body = format_node(inspect_value(value), color=color, tip=tip)
         blocks.append(head + body)
     return '\n\n'.join(blocks)
